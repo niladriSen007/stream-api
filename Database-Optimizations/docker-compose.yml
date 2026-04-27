@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: db_ops
+      TZ: Asia/Kolkata
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - db_ops_network
+networks:
+  db_ops_network:
+    driver: bridge
+volumes:
+  postgres_data:
